@@ -58,24 +58,25 @@
         <input type="text" id="pantalla" readonly>
 
         <div class="botones">
-            <button>7</button>
-            <button>8</button>
-            <button>9</button>
-            <button>/</button>
+            <button onclick="agregar('7')">7</button>
+            <button onclick="agregar('8')">8</button>
+            <button onclick="agregar('9')">9</button>
+            <button onclick="agregar('/')">/</button>
 
-            <button>4</button>
-            <button>5</button>
-            <button>6</button>
-            <button>*</button>
+            <button onclick="agregar('4')">4</button>
+            <button onclick="agregar('5')">5</button>
+            <button onclick="agregar('6')">6</button>
+            <button onclick="agregar('*')">*</button>
 
-            <button>1</button>
-            <button>2</button>
-            <button>3</button>
-            <button>-</button>
+            <button onclick="agregar('1')">1</button>
+            <button onclick="agregar('2')">2</button>
+            <button onclick="agregar('3')">3</button>
+            <button onclick="agregar('-')">-</button>
 
-            <button>0</button>
-            <button>C</button> <button>=</button>
-            <button>+</button>
+            <button onclick="agregar('0')">0</button>
+            <button onclick="limpiar()">C</button>
+            <button onclick="calcular()">=</button>
+            <button onclick="agregar('+')">+</button>
         </div>
     </div>
     <script>
@@ -85,6 +86,22 @@
             const pantalla = document.getElementById('pantalla');
             // Le añadimos el valor del botón presionado
             pantalla.value += valor;
+        }
+        function agregar(valor) {
+            document.getElementById('pantalla').value += valor;
+        }
+
+        function limpiar() {
+            document.getElementById('pantalla').value = '';
+        }
+
+        function calcular() {
+            const pantalla = document.getElementById('pantalla');
+            try {
+                pantalla.value = eval(pantalla.value);
+            } catch (error) {
+                pantalla.value = 'Error';
+            }
         }
     </script>
 </body>
