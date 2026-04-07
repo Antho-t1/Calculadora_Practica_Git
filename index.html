@@ -4,10 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <title>Mi Primera Calculadora</title>
+    <style>
+        /* Aquí irá el diseño que escribiremos ahora */
+        .botones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* Esto crea 4 columnas iguales */
+            gap: 10px;
+            /* Esto deja un espacio entre los botones */
+        }
+    </style>
 </head>
 
 <body>
+    <div class="calculadora">
+        <input type="text" id="pantalla" readonly>
 
+        <div class="botones">
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button>/</button>
+
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button>*</button>
+
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>-</button>
+
+            <button>0</button>
+            <button>C</button> <button>=</button>
+            <button>+</button>
+        </div>
+    </div>
 </body>
 
 </html>
